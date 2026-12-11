@@ -290,6 +290,9 @@ func TestUTF16Helpers(t *testing.T) {
 	if got := utf16Decode(""); got != "" {
 		t.Fatalf("utf16Decode(empty) = %q, want empty", got)
 	}
+	if got := utf16Decode("\x00A\n"); got != "A\ufffd" {
+		t.Fatalf("utf16Decode(odd length) = %q, want %q", got, "A\ufffd")
+	}
 }
 
 func TestPDFDocEncodedHelpers(t *testing.T) {

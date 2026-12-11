@@ -46,8 +46,12 @@ func isUTF16(s string) bool {
 
 func utf16Decode(s string) string {
 	var u []uint16
-	for i := 0; i < len(s); i += 2 {
+	for i := 0; i+1 < len(s); i += 2 {
 		u = append(u, uint16(s[i])<<8|uint16(s[i+1]))
+	}
+	// 剩余单字节不是完整的 UTF-16 码元，用替换符保留解码边界。
+	if len(s)%2 != 0 {
+		u = append(u, noRune)
 	}
 	return string(utf16.Decode(u))
 }
